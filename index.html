@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventory Search</title>
+</head>
+<body>
+
+<h2>Inventory Search</h2>
+
+<input type="text" id="search" placeholder="Search product">
+<button onclick="search()">Search</button>
+
+<ul id="results"></ul>
+
+<script>
+async function search() {
+  const q = document.getElementById('search').value;
+  const res = await fetch(`http://localhost:5000/search?q=${q}`);
+  const data = await res.json();
+
+  const results = document.getElementById('results');
+  results.innerHTML = '';
+
+  data.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = `${item.name} - ₹${item.price}`;
+    results.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>
